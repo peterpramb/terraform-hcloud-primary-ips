@@ -12,7 +12,7 @@ locals {
     for primary_ip in hcloud_primary_ip.primary_ips : merge(primary_ip, {
       "rdns" = [
         for rdns in hcloud_rdns.primary_ip_rdns : rdns
-          if(tostring(rdns.primary_ip_id) == primary_ip.id)
+          if(tostring(rdns.primary_ip_id) == tostring(primary_ip.id))
       ]
     })
   ]

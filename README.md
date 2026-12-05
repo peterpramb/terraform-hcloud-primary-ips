@@ -25,6 +25,7 @@ module "primary_ip" {
       location   = "nbg1"
       type       = "ipv4"
       dns_ptr    = "server-1.example.net"
+      dns_ptr6   = []
       protection = true
       labels     = {
         "managed"    = "true"
@@ -35,7 +36,10 @@ module "primary_ip" {
       name       = "server-1:ipv6"
       location   = "nbg1"
       type       = "ipv6"
-      dns_ptr    = "server-1.example.net"
+      dns_ptr    = null
+      dns_ptr6   = [
+        ["server-1.example.net", "1"]
+      ]
       protection = true
       labels     = {
         "managed"    = "true"
@@ -75,9 +79,18 @@ module "primary_ip" {
 | [name](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#name) | Unique name of the primary IP. | string | yes |
 | [location](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#location) | Name of the location to create the primary IP in. | string | yes |
 | [type](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#type) | Address type of the primary IP. | string | yes |
-| [dns\_ptr](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/rdns#dns_ptr) | DNS name the primary IP should resolve to. | string | no |
+| [dns\_ptr](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/rdns#dns_ptr) | The DNS name the primary IPv4 address should resolve to. | string | no |
+| dns\_ptr6 | The DNS name(s) the primary IPv6 address(es) should resolve to. | list(tuple([*dns\_ptr6*](#dns_ptr6)) | no |
 | [protection](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#delete_protection) | Protect primary IP from deletion. | bool | no |
 | [labels](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#labels) | Map of user-defined labels. | map(string) | no |
+
+
+#### *dns\_ptr6*
+
+| Index | Description | Type | Required |
+|:-----:|-------------|:----:|:--------:|
+| \[0] | The DNS name the primary IPv6 address should resolve to. | string | yes |
+| \[1] | The *host* part of the primary IPv6 address. | string | yes |
 
 
 ### Defaults
@@ -89,6 +102,7 @@ primary_ips = [
     location   = "nbg1"
     type       = "ipv4"
     dns_ptr    = null
+    dns_ptr6   = []
     protection = false
     labels     = {}
   }

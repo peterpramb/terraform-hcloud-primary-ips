@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Input `dns_ptr` for rDNS assignment
+- Inputs `dns_ptr`/`dns_ptr6` for rDNS assignment
 
 ### Changed
 - Input `datacenter` -> `location`

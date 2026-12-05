@@ -14,13 +14,32 @@ locals {
   }
 
   # Build a map of all provided primary IP rDNS objects, indexed by primary IP
-  # name:
-  rdns        = {
-    for primary_ip in local.primary_ips : primary_ip.name => merge(primary_ip, {
-      "primary_ip" = primary_ip.name
-      "ip_address" = hcloud_primary_ip.primary_ips[primary_ip.name].ip_address
-    }) if(try(primary_ip.dns_ptr, null) != null && primary_ip.dns_ptr != "")
-  }
+  # name (for IPv4), or primary IP name and hostnum (for IPv6). With IPv6, append
+  # each provided hostnum to the provisioned IPv6 network to form the final IPv6
+  # address:
+  rdns        = merge(
+    {
+      for primary_ip in local.primary_ips : primary_ip.name => merge(primary_ip, {
+        "primary_ip" = primary_ip.name
+        "ip_address" = hcloud_primary_ip.primary_ips[primary_ip.name].ip_address
+      }) if(primary_ip.type == "ipv4" &&
+           try(primary_ip.dns_ptr, null) != null && primary_ip.dns_ptr != "")
+    },
+    {
+      for primary_ip in flatten([
+        for primary_ip in local.primary_ips : [
+          for rdns in primary_ip.dns_ptr6 : merge(primary_ip, {
+            "dns_ptr"    = rdns[0]
+            "primary_ip" = primary_ip.name
+            "host_num6"  = rdns[1]
+            "ip_address" = format("%s%s",
+              hcloud_primary_ip.primary_ips[primary_ip.name].ip_address, rdns[1])
+          }) if(try(primary_ip.dns_ptr6, null) != null && rdns[0] != "" &&
+               rdns[1] != "")
+        ] if(primary_ip.type == "ipv6")
+      ]) : "${primary_ip.name}:${primary_ip.host_num6}" => primary_ip
+    }
+  )
 }
 
 

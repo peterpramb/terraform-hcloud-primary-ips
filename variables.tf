@@ -8,7 +8,7 @@
 # ---------------
 
 variable "primary_ips" {
-  description = "The list of primary IP objects to be managed. Each primary IP object supports the following parameters: 'name' (string, required), 'location' (string, required), 'type' (string, required), 'dns_ptr' (string, optional), 'protection' (bool, optional), 'labels' (map of KV pairs, optional)."
+  description = "The list of primary IP objects to be managed. Each primary IP object supports the following parameters: 'name' (string, required), 'location' (string, required), 'type' (string, required), 'dns_ptr' (string, IPv4 only, optional), 'dns_ptr6' (list of name/hostnum tuples, IPv6 only, optional), 'protection' (bool, optional), 'labels' (map of KV pairs, optional)."
 
   type        = list(
     object({
@@ -16,6 +16,7 @@ variable "primary_ips" {
       location   = string
       type       = string
       dns_ptr    = string
+      dns_ptr6   = list(tuple([string, string]))
       protection = bool
       labels     = map(string)
     })
@@ -27,6 +28,7 @@ variable "primary_ips" {
       location   = "nbg1"
       type       = "ipv4"
       dns_ptr    = null
+      dns_ptr6   = []
       protection = false
       labels     = {}
     }

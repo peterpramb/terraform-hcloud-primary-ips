@@ -10,6 +10,7 @@
 It implements the following [provider](#providers) resources:
 
 - [hcloud\_primary\_ip](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip)
+- [hcloud\_rdns](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/rdns)
 
 
 ## Usage
@@ -24,6 +25,7 @@ module "primary_ip" {
       datacenter = "nbg1-dc3"
       target     = "server"
       type       = "ipv4"
+      dns_ptr    = "server-1.example.net"
       protection = true
       labels     = {
         "managed"    = "true"
@@ -35,6 +37,7 @@ module "primary_ip" {
       datacenter = "nbg1-dc3"
       target     = "server"
       type       = "ipv6"
+      dns_ptr    = "server-1.example.net"
       protection = true
       labels     = {
         "managed"    = "true"
@@ -57,7 +60,7 @@ module "primary_ip" {
 
 | Name | Version |
 |------|---------|
-| [hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud) | &ge; 1.35 |
+| [hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud) | &ge; 1.39 |
 
 
 ## Inputs
@@ -75,6 +78,7 @@ module "primary_ip" {
 | [datacenter](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#datacenter) | Name of the datacenter to create the primary IP in. | string | yes |
 | [target](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#assignee_type) | Target type of the primary IP. | string | yes |
 | [type](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#type) | Address type of the primary IP. | string | yes |
+| [dns\_ptr](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/rdns#dns_ptr) | DNS name the primary IP should resolve to. | string | no |
 | [protection](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#delete_protection) | Protect primary IP from deletion. | bool | no |
 | [labels](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/primary_ip#labels) | Map of user-defined labels. | map(string) | no |
 
@@ -88,6 +92,7 @@ primary_ips = [
     datacenter = "nbg1-dc3"
     target     = "server"
     type       = "ipv4"
+    dns_ptr    = null
     protection = false
     labels     = {}
   }
@@ -102,6 +107,9 @@ primary_ips = [
 | primary\_ips | List of all primary IP objects. |
 | primary\_ip\_ids | Map of all primary IP objects indexed by ID. |
 | primary\_ip\_names | Map of all primary IP objects indexed by name. |
+| primary\_ip\_rdns | List of all primary IP rDNS objects. |
+| primary\_ip\_rdns\_ids | Map of all primary IP rDNS objects indexed by ID. |
+| primary\_ip\_rdns\_names | Map of all primary IP rDNS objects indexed by name. |
 
 
 ### Defaults
@@ -118,6 +126,7 @@ primary_ips = [
     "ip_address" = "192.0.2.1"
     "labels" = {}
     "name" = "primary_ip-1"
+    "rdns" = []
     "type" = "ipv4"
   },
 ]
@@ -133,6 +142,7 @@ primary_ip_ids = {
     "ip_address" = "192.0.2.1"
     "labels" = {}
     "name" = "primary_ip-1"
+    "rdns" = []
     "type" = "ipv4"
   }
 }
@@ -148,9 +158,16 @@ primary_ip_names = {
     "ip_address" = "192.0.2.1"
     "labels" = {}
     "name" = "primary_ip-1"
+    "rdns" = []
     "type" = "ipv4"
   }
 }
+
+primary_ip_rdns = []
+
+primary_ip_rdns_ids = {}
+
+primary_ip_rdns_names = {}
 ```
 
 

@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Input `dns_ptr` for rDNS assignment
 
+### Changed
+- Input `datacenter` -> `location`
+
+### Removed
+- Input `target`
+
 ## [1.0.0] - 2022-08-07
 
 - Initial release

@@ -8,13 +8,12 @@
 # ---------------
 
 variable "primary_ips" {
-  description = "The list of primary IP objects to be managed. Each primary IP object supports the following parameters: 'name' (string, required), 'datacenter' (string, required), 'target' (string, required), 'type' (string, required), 'dns_ptr' (string, optional), 'protection' (bool, optional), 'labels' (map of KV pairs, optional)."
+  description = "The list of primary IP objects to be managed. Each primary IP object supports the following parameters: 'name' (string, required), 'location' (string, required), 'type' (string, required), 'dns_ptr' (string, optional), 'protection' (bool, optional), 'labels' (map of KV pairs, optional)."
 
   type        = list(
     object({
       name       = string
-      datacenter = string
-      target     = string
+      location   = string
       type       = string
       dns_ptr    = string
       protection = bool
@@ -25,8 +24,7 @@ variable "primary_ips" {
   default     = [
     {
       name       = "primary_ip-1"
-      datacenter = "nbg1-dc3"
-      target     = "server"
+      location   = "nbg1"
       type       = "ipv4"
       dns_ptr    = null
       protection = false
@@ -43,16 +41,9 @@ variable "primary_ips" {
 
   validation {
     condition     = can([
-      for primary_ip in var.primary_ips : regex("\\w+", primary_ip.datacenter)
+      for primary_ip in var.primary_ips : regex("\\w+", primary_ip.location)
     ])
-    error_message = "All primary IPs must have a valid 'datacenter' attribute specified."
-  }
-
-  validation {
-    condition     = can([
-      for primary_ip in var.primary_ips : regex("\\w+", primary_ip.target)
-    ])
-    error_message = "All primary IPs must have a valid 'target' attribute specified."
+    error_message = "All primary IPs must have a valid 'location' attribute specified."
   }
 
   validation {

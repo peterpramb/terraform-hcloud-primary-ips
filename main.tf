@@ -32,9 +32,8 @@ resource "hcloud_primary_ip" "primary_ips" {
   for_each          = local.primary_ips
 
   name              = each.value.name
-  assignee_type     = each.value.target
   auto_delete       = false
-  datacenter        = each.value.datacenter
+  location          = each.value.location
   type              = each.value.type
   delete_protection = each.value.protection
 
